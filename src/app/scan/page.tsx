@@ -490,9 +490,11 @@ export default function ScanPage() {
 
   const classOptions = useMemo(() => {
     const classes = students
-      .map((s) => s.class_name)
-      .filter((cls): cls is string => Boolean(cls));
-    return Array.from(new Set(classes));
+      .map((s) => s.class_name?.trim())
+      .filter((cls): cls is string => Boolean(cls && cls !== '-'));
+    return Array.from(new Set(classes)).sort((a, b) =>
+      a.localeCompare(b, 'id', { numeric: true, sensitivity: 'base' })
+    );
   }, [students]);
 
   const studentsInClass = useMemo(() => {

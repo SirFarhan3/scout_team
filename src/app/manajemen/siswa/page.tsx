@@ -108,19 +108,23 @@ export default function StudentManagementPage() {
     setIsQRModalOpen(true);
   };
 
-  // List Kelas & Regu unik secara otomatis dari data siswa
+  // List Kelas & Regu unik secara otomatis dari data siswa (urut alfabetis/numerik)
   const classOptions = useMemo(() => {
     const classes = students
-      .map((s) => s.class_name)
-      .filter((c): c is string => Boolean(c));
-    return Array.from(new Set(classes));
+      .map((s) => s.class_name?.trim())
+      .filter((c): c is string => Boolean(c && c !== '-'));
+    return Array.from(new Set(classes)).sort((a, b) =>
+      a.localeCompare(b, 'id', { numeric: true, sensitivity: 'base' })
+    );
   }, [students]);
 
   const groupOptions = useMemo(() => {
     const groups = students
-      .map((s) => s.group_name)
-      .filter((g): g is string => Boolean(g));
-    return Array.from(new Set(groups));
+      .map((s) => s.group_name?.trim())
+      .filter((g): g is string => Boolean(g && g !== '-'));
+    return Array.from(new Set(groups)).sort((a, b) =>
+      a.localeCompare(b, 'id', { numeric: true, sensitivity: 'base' })
+    );
   }, [students]);
 
   // Filtering siswa berdasarkan Search, Kelas, dan Regu

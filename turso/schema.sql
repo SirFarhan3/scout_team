@@ -20,7 +20,7 @@ CREATE TABLE IF NOT EXISTS schools (
   contact_phone TEXT,
   contact_email TEXT,
   subscription_plan TEXT NOT NULL DEFAULT 'trial'
-    CHECK (subscription_plan IN ('trial', 'basic', 'pro', 'enterprise')),
+    CHECK (subscription_plan IN ('trial', 'basic', 'plus', 'pro', 'enterprise')),
   subscription_status TEXT NOT NULL DEFAULT 'trial'
     CHECK (subscription_status IN ('pending', 'trial', 'active', 'expired', 'suspended')),
   subscription_started_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
@@ -28,7 +28,7 @@ CREATE TABLE IF NOT EXISTS schools (
   max_students INTEGER NOT NULL DEFAULT 40 CHECK (max_students > 0),
   max_users INTEGER NOT NULL DEFAULT 5 CHECK (max_users > 0),
   ai_features_enabled INTEGER NOT NULL DEFAULT 1 CHECK (ai_features_enabled IN (0, 1)),
-  ai_plan_credits INTEGER NOT NULL DEFAULT 2 CHECK (ai_plan_credits >= 0),
+  ai_plan_credits INTEGER NOT NULL DEFAULT 1 CHECK (ai_plan_credits >= 0),
   ai_topup_credits INTEGER NOT NULL DEFAULT 0 CHECK (ai_topup_credits >= 0),
   telegram_chat_id INTEGER UNIQUE,
   deleted_at TEXT,
@@ -94,7 +94,7 @@ CREATE TABLE IF NOT EXISTS subscription_invoices (
   invoice_number TEXT NOT NULL UNIQUE,
   school_id TEXT NOT NULL REFERENCES schools(id) ON DELETE CASCADE,
   requested_by TEXT REFERENCES users(id) ON DELETE SET NULL,
-  plan_code TEXT NOT NULL CHECK (plan_code IN ('basic', 'pro', 'enterprise')),
+  plan_code TEXT NOT NULL CHECK (plan_code IN ('basic', 'plus', 'pro', 'enterprise')),
   billing_cycle TEXT NOT NULL CHECK (billing_cycle IN ('monthly', 'yearly')),
   amount_idr INTEGER NOT NULL CHECK (amount_idr >= 0),
   status TEXT NOT NULL DEFAULT 'pending'
@@ -117,7 +117,7 @@ CREATE TABLE IF NOT EXISTS license_keys (
   code_hash TEXT NOT NULL UNIQUE,
   code_preview TEXT NOT NULL,
   voucher_type TEXT NOT NULL DEFAULT 'plan' CHECK (voucher_type IN ('plan', 'ai_tokens', 'extend_days')),
-  plan_code TEXT NOT NULL CHECK (plan_code IN ('basic', 'pro', 'enterprise')),
+  plan_code TEXT NOT NULL CHECK (plan_code IN ('basic', 'plus', 'pro', 'enterprise')),
   duration_days INTEGER NOT NULL CHECK (duration_days > 0),
   ai_tokens INTEGER NOT NULL DEFAULT 0 CHECK (ai_tokens >= 0),
   max_uses INTEGER NOT NULL DEFAULT 1 CHECK (max_uses > 0),

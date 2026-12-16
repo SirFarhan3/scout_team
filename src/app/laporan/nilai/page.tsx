@@ -67,9 +67,9 @@ export default function LaporanNilaiPage() {
   }, []);
 
   // Ambil daftar kelas unik untuk pilihan dropdown filter
-  const classOptions = Array.from(new Set(reportData.map((item) => item.Kelas)))
-    .filter(Boolean)
-    .sort();
+  const classOptions = Array.from(new Set(reportData.map((item) => item.Kelas?.trim())))
+    .filter((c): c is string => Boolean(c && c !== '-'))
+    .sort((a, b) => a.localeCompare(b, 'id', { numeric: true, sensitivity: 'base' }));
 
   // Data siswa yang sudah difilter berdasarkan pencarian dan kelas
   const filteredData = reportData.filter((item) => {

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'scoutfn-offline-v1';
+const CACHE_NAME = 'scoutfn-offline-v2';
 const PRECACHE_URLS = ['/manifest.json', '/app_logo.jpg', '/logo.jpg'];
 
 self.addEventListener('install', (event) => {
@@ -34,26 +34,23 @@ self.addEventListener('fetch', (event) => {
   // Jangan pernah cache endpoint API agar auth dan data server selalu segar
   if (url.pathname.startsWith('/api/')) return;
 
-  // 1. Aset statis Next.js (_next/static) & gambar lokal: Cache-First / Stale-While-Revalidate
+  // 1. Aset statis Next.js (_next/static) & gambar lokal: Network-First dengan fallback Cache saat offline
+  // (Agar perubahan kode di dev/deploy baru langsung tampil tanpa nyangkut di cache lama)
   if (
     url.pathname.startsWith('/_next/static/') ||
     url.pathname === '/manifest.json' ||
     /\.(?:png|jpg|jpeg|svg|webp|ico|woff2?)$/i.test(url.pathname)
   ) {
     event.respondWith(
-      caches.match(request).then((cached) => {
-        const networkFetch = fetch(request)
-          .then((response) => {
-            if (response && response.ok && response.type === 'basic') {
-              const copy = response.clone();
-              caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)).catch(() => {});
-            }
-            return response;
-          })
-          .catch(() => cached);
-
-        return cached || networkFetch;
-      })
+      fetch(request)
+        .then((response) => {
+          if (response && response.ok && response.type === 'basic') {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)).catch(() => {});
+          }
+          return response;
+        })
+        .catch(() => caches.match(request))
     );
     return;
   }

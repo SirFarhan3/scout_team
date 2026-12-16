@@ -22,6 +22,7 @@ export interface SchoolAiCreditBalance {
 export const AI_PLAN_CREDITS: Record<SubscriptionPlanCode, number> = {
   trial: SUBSCRIPTION_PLANS.trial.aiPlanCredits,
   basic: SUBSCRIPTION_PLANS.basic.aiPlanCredits,
+  plus: SUBSCRIPTION_PLANS.plus.aiPlanCredits,
   pro: SUBSCRIPTION_PLANS.pro.aiPlanCredits,
 };
 

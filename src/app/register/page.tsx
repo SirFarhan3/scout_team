@@ -39,7 +39,7 @@ export default function RegisterSchoolPage() {
         username,
         password,
         plan: selectedPlan,
-        billingCycle: selectedPlan === 'pro' ? 'yearly' : 'monthly',
+        billingCycle: selectedPlan === 'pro' || selectedPlan === 'plus' ? 'yearly' : 'monthly',
       });
 
       if (result.invoice && typeof result.invoice.id === 'string') {
@@ -60,7 +60,7 @@ export default function RegisterSchoolPage() {
 
   return (
     <div className="min-h-screen bg-slate-100 py-8 px-4 flex items-center justify-center font-sans">
-      <div className="w-full max-w-3xl bg-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/60 border border-slate-100 space-y-6 relative">
+      <div className="w-full max-w-4xl bg-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/60 border border-slate-100 space-y-6 relative">
         <button
           type="button"
           onClick={toggleTheme}
@@ -114,7 +114,7 @@ export default function RegisterSchoolPage() {
               </span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               {plans.map((plan) => {
                 const isSelected = selectedPlan === plan.code;
 

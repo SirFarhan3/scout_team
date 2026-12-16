@@ -297,11 +297,11 @@ export default function Header({
                 ) : (
                   <>
                     <a
-                      href="/portal"
-                      title="Portal Pilihan Modul (Manajemen & Translasi Sandi)"
+                      href="/dashboard"
+                      title="Dashboard Statistik & Leaderboard Gugusdepan"
                       className="hidden sm:inline-flex bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold px-3 py-2 rounded-xl border border-indigo-200 transition items-center gap-1"
                     >
-                      <AppstoreOutlined /> Portal
+                      <AppstoreOutlined /> Dashboard
                     </a>
                     <a
                       href="/menu"

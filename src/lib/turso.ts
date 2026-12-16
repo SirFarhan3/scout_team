@@ -65,7 +65,7 @@ export async function getDb(): Promise<Client> {
       }
       try {
         await client.execute(
-          'ALTER TABLE schools ADD COLUMN ai_plan_credits INTEGER NOT NULL DEFAULT 2 CHECK (ai_plan_credits >= 0)'
+          'ALTER TABLE schools ADD COLUMN ai_plan_credits INTEGER NOT NULL DEFAULT 1 CHECK (ai_plan_credits >= 0)'
         );
       } catch {
         // Kolom ai_plan_credits sudah ada

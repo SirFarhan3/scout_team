@@ -18,7 +18,6 @@ import { authService, UserSessionData } from '@/lib/auth';
 
 type CipherType =
   | 'morse'
-  | 'rumput'
   | 'an'
   | 'az'
   | 'angka'
@@ -41,13 +40,6 @@ const CIPHER_OPTIONS: CipherOption[] = [
     badge: 'Titik & Strip',
     desc: 'Mengubah huruf dan angka menjadi kombinasi titik (.) dan garis (-), lengkap dengan audio peluit.',
     keyHint: 'A = .- | B = -... | S = ... | O = --- (Pisah huruf dengan spasi, pisah kata dengan "/")',
-  },
-  {
-    id: 'rumput',
-    name: 'Sandi Rumput',
-    badge: 'Turunan Morse',
-    desc: 'Turunan Sandi Morse di mana titik (.) menjadi rumput pendek (^) dan strip (-) menjadi rumput tinggi (^^).',
-    keyHint: 'Titik (.) = ^ | Strip (-) = ^^ | Pemisah huruf = ___',
   },
   {
     id: 'an',
@@ -206,44 +198,6 @@ function decodeMorse(code: string): string {
     .join(' ');
 }
 
-function encodeRumput(text: string): string {
-  const morse = encodeMorse(text);
-  return morse
-    .split(' / ')
-    .map((word) =>
-      word
-        .split(' ')
-        .map((letterMorse) =>
-          letterMorse
-            .split('')
-            .map((sym) => (sym === '.' ? '^' : sym === '-' ? '^^' : sym))
-            .join(' ')
-        )
-        .join(' ___ ')
-    )
-    .join('  /  ');
-}
-
-function decodeRumput(code: string): string {
-  const morse = code
-    .trim()
-    .split(/\s*\/\s*/)
-    .map((word) =>
-      word
-        .split(/\s*___\s*/)
-        .map((letterRumput) =>
-          letterRumput
-            .trim()
-            .split(/\s+/)
-            .map((t) => (t === '^^' ? '-' : t === '^' ? '.' : t))
-            .join('')
-        )
-        .join(' ')
-    )
-    .join(' / ');
-  return decodeMorse(morse);
-}
-
 function encodeAngka(text: string): string {
   return text
     .toUpperCase()
@@ -373,12 +327,6 @@ export default function SandiTranslatorPage() {
             ? encodeMorse(normalizedInput)
             : decodeMorse(normalizedInput);
         break;
-      case 'rumput':
-        result =
-          direction === 'encode'
-            ? encodeRumput(normalizedInput)
-            : decodeRumput(normalizedInput);
-        break;
       case 'an':
         result = transformAN(normalizedInput);
         break;
@@ -412,14 +360,11 @@ export default function SandiTranslatorPage() {
     return result.toUpperCase();
   }, [inputText, cipherType, direction, caesarShift]);
 
-  // Kode Morse untuk visualisasi Rumput SVG & Audio Peluit
+  // Kode Morse untuk Audio Peluit
   const morseForPreview = useMemo(() => {
     if (!inputText.trim()) return '';
     if (cipherType === 'morse') {
       return direction === 'encode' ? outputText : inputText;
-    }
-    if (cipherType === 'rumput') {
-      return direction === 'encode' ? encodeMorse(inputText) : encodeMorse(outputText);
     }
     return encodeMorse(direction === 'encode' ? inputText : outputText);
   }, [inputText, outputText, cipherType, direction]);
@@ -532,13 +477,13 @@ export default function SandiTranslatorPage() {
 
           <div className="flex items-center gap-2">
             <Link
-              href="/portal"
+              href="/"
               className="text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 px-3.5 py-2 rounded-xl transition inline-flex items-center gap-1.5"
             >
-              ← Kembali ke Portal 2 Card
+              ← Kembali ke Portal
             </Link>
             <Link
-              href="/"
+              href="/dashboard"
               className="text-xs font-bold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-3.5 py-2 rounded-xl transition inline-flex items-center gap-1.5"
             >
               <AppstoreOutlined /> Dashboard Manajemen
@@ -709,54 +654,6 @@ export default function SandiTranslatorPage() {
                 )}
               </div>
             </div>
-
-            {/* Visualisasi Grafis Sandi Rumput */}
-            {morseForPreview && (cipherType === 'morse' || cipherType === 'rumput') && (
-              <div className="pt-3 border-t border-slate-100 space-y-1.5">
-                <span className="block text-[10px] font-black uppercase tracking-wider text-slate-400">
-                  🌿 Visualisasi Grafis Sandi Rumput
-                </span>
-                <div className="bg-emerald-50/60 border border-emerald-200/70 rounded-2xl p-3 overflow-x-auto">
-                  <div className="flex items-end gap-1 min-w-max h-10 px-2 border-b-2 border-emerald-700">
-                    {morseForPreview.split('').map((sym, idx) => {
-                      if (sym === '.') {
-                        return (
-                          <div
-                            key={idx}
-                            title="Titik (.)"
-                            className="w-1.5 h-3.5 bg-emerald-600 rounded-t-full"
-                          />
-                        );
-                      }
-                      if (sym === '-') {
-                        return (
-                          <div
-                            key={idx}
-                            title="Strip (-)"
-                            className="w-1.5 h-8 bg-emerald-700 rounded-t-full"
-                          />
-                        );
-                      }
-                      if (sym === ' ') {
-                        return <div key={idx} className="w-3 h-0.5" />;
-                      }
-                      if (sym === '/') {
-                        return (
-                          <div
-                            key={idx}
-                            title="Pemisah Kata"
-                            className="w-6 flex items-center justify-center text-[10px] font-black text-emerald-700 pb-1"
-                          >
-                            •
-                          </div>
-                        );
-                      }
-                      return null;
-                    })}
-                  </div>
-                </div>
-              </div>
-            )}
           </div>
         </div>
       </div>

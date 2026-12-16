@@ -936,6 +936,9 @@ export default function SuperadminPage() {
                         <option value="basic">
                           Basic — {formatIdr(SUBSCRIPTION_PLANS.basic.price)} ({SUBSCRIPTION_PLANS.basic.durationDays} Hari)
                         </option>
+                        <option value="plus">
+                          Plus — {formatIdr(SUBSCRIPTION_PLANS.plus.price)} ({SUBSCRIPTION_PLANS.plus.durationDays} Hari)
+                        </option>
                         <option value="pro">
                           Pro (Most Popular) — {formatIdr(SUBSCRIPTION_PLANS.pro.price)} ({SUBSCRIPTION_PLANS.pro.durationDays} Hari)
                         </option>
@@ -1060,7 +1063,8 @@ export default function SuperadminPage() {
               >
                 <option value="trial">Trial (7 Hari)</option>
                 <option value="basic">Basic (6 Bulan)</option>
-                <option value="pro">Pro (1 Tahun)</option>
+                <option value="plus">Plus (1 Tahun • 500 Anggota)</option>
+                <option value="pro">Pro (1 Tahun • 1000 Anggota)</option>
               </select>
               <input
                 type="text"
@@ -1198,6 +1202,9 @@ export default function SuperadminPage() {
                 </option>
                 <option value="basic">
                   Basic — {formatIdr(SUBSCRIPTION_PLANS.basic.price)} ({SUBSCRIPTION_PLANS.basic.durationDays} Hari • {SUBSCRIPTION_PLANS.basic.maxStudents} Peserta • {SUBSCRIPTION_PLANS.basic.maxUsers} Akun • {SUBSCRIPTION_PLANS.basic.aiPlanCredits}x AI)
+                </option>
+                <option value="plus">
+                  Plus — {formatIdr(SUBSCRIPTION_PLANS.plus.price)} ({SUBSCRIPTION_PLANS.plus.durationDays} Hari • {SUBSCRIPTION_PLANS.plus.maxStudents} Peserta • {SUBSCRIPTION_PLANS.plus.maxUsers} Akun • {SUBSCRIPTION_PLANS.plus.aiPlanCredits}x AI)
                 </option>
                 <option value="pro">
                   Pro (Most Popular) — {formatIdr(SUBSCRIPTION_PLANS.pro.price)} ({SUBSCRIPTION_PLANS.pro.durationDays} Hari • {SUBSCRIPTION_PLANS.pro.maxStudents} Peserta • {SUBSCRIPTION_PLANS.pro.maxUsers} Akun • {SUBSCRIPTION_PLANS.pro.aiPlanCredits}x AI)

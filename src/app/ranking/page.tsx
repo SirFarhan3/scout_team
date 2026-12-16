@@ -113,12 +113,12 @@ export default function RankingPage() {
   };
 
   // Pilihan filter dinamis
-  const classOptions = Array.from(new Set(students.map((s) => s.class_name)))
-    .filter(Boolean)
-    .sort();
-  const teamNameOptions = Array.from(new Set(students.map((s) => s.group_name)))
-    .filter(Boolean)
-    .sort();
+  const classOptions = Array.from(new Set(students.map((s) => s.class_name?.trim())))
+    .filter((c): c is string => Boolean(c && c !== '-'))
+    .sort((a, b) => a.localeCompare(b, 'id', { numeric: true, sensitivity: 'base' }));
+  const teamNameOptions = Array.from(new Set(students.map((s) => s.group_name?.trim())))
+    .filter((g): g is string => Boolean(g && g !== '-'))
+    .sort((a, b) => a.localeCompare(b, 'id', { numeric: true, sensitivity: 'base' }));
 
   // Filter Regu
   const filteredTeams = teams.filter((t) => {

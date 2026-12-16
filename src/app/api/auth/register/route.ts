@@ -68,7 +68,9 @@ export async function POST(request: Request) {
 
     const rawPlan: SubscriptionPlanCode = isSubscriptionPlanCode(body.plan) ? body.plan : 'trial';
     const billingCycle =
-      body.billingCycle === 'yearly' || rawPlan === 'pro' ? 'yearly' : 'monthly';
+      body.billingCycle === 'yearly' || rawPlan === 'pro' || rawPlan === 'plus'
+        ? 'yearly'
+        : 'monthly';
     const planDef = SUBSCRIPTION_PLANS[rawPlan];
 
     // Cek apakah nama sekolah sudah terdaftar (case-insensitive, abaikan yang sudah di-soft delete)

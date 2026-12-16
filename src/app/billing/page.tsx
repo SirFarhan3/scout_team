@@ -180,7 +180,7 @@ export default function BillingPage() {
     ? Math.min(100, Math.round((usage.user_count / school.max_users) * 100))
     : 0;
   const planAiMax = school
-    ? SUBSCRIPTION_PLANS[school.subscription_plan]?.aiPlanCredits || 2
+    ? SUBSCRIPTION_PLANS[school.subscription_plan]?.aiPlanCredits || 1
     : 2;
   const aiPlanPercent = school
     ? Math.min(100, Math.round(((school.ai_plan_credits ?? 0) / planAiMax) * 100))
@@ -447,7 +447,7 @@ export default function BillingPage() {
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {plans.map((p) => (
                   <div
                     key={p.code}

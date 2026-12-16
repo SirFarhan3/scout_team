@@ -31,7 +31,7 @@ export default function LoginPage() {
       } else if (user.school && !user.school.subscription_active) {
         window.location.href = '/billing';
       } else {
-        window.location.href = '/portal';
+        window.location.href = '/';
       }
     } catch (err: unknown) {
       setErrorMsg(
@@ -133,7 +133,7 @@ export default function LoginPage() {
             href="/register"
             className="inline-flex items-center justify-center w-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-bold text-xs py-3 px-4 rounded-2xl transition"
           >
-            🏫 Daftarkan Sekolah Baru (Coba Gratis 14 Hari / Paket Berbayar)
+            🏫 Daftarkan Sekolah Baru (Coba Gratis 7 Hari)
           </a>
         </div>
       </div>
